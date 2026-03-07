@@ -1,0 +1,2 @@
+module RegistrosDiariosHelper
+end

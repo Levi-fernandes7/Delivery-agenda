@@ -1,0 +1,35 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  host: localhost
+  port: 5432
+
+development:
+  <<: *default
+  database: delivery_agenda_development
+
+test:
+  <<: *default
+  database: delivery_agenda_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: delivery_agenda_production
+    username: delivery_agenda
+    password: <%= ENV["DELIVERY_AGENDA_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: delivery_agenda_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: delivery_agenda_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: delivery_agenda_production_cable
+    migrations_paths: db/cable_migrate

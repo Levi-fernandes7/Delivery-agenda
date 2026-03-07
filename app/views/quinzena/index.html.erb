@@ -1,0 +1,89 @@
+<h2 class="mb-4">📊 Resumo Quinzenal</h2>
+
+<!-- Filtro -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <%= form_with url: quinzena_path, method: :get, local: true, class: "row g-3 align-items-end" do |f| %>
+      <div class="col-md-3">
+        <%= f.label :ano, "Ano", class: "form-label fw-bold" %>
+        <%= f.number_field :ano, value: @ano, class: "form-control", min: 2024 %>
+      </div>
+      <div class="col-md-3">
+        <%= f.label :mes, "Mês", class: "form-label fw-bold" %>
+        <%= f.select :mes, [
+  ["Janeiro", 1], ["Fevereiro", 2], ["Março", 3],
+  ["Abril", 4], ["Maio", 5], ["Junho", 6],
+  ["Julho", 7], ["Agosto", 8], ["Setembro", 9],
+  ["Outubro", 10], ["Novembro", 11], ["Dezembro", 12]
+], { selected: @mes }, class: "form-select" %>
+      </div>
+      <div class="col-md-3">
+        <%= f.label :quinzena, "Quinzena", class: "form-label fw-bold" %>
+        <%= f.select :quinzena, [["1ª Quinzena (dias 1-15)", 1], ["2ª Quinzena (dias 16-31)", 2]], { selected: @quinzena }, class: "form-select" %>
+      </div>
+      <div class="col-md-3">
+        <%= f.submit "🔍 Buscar", class: "btn btn-primary w-100" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Cards de totais -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card text-center shadow-sm border-success">
+      <div class="card-body">
+        <div class="fs-4 fw-bold text-success">R$ <%= "%.2f" % @total_geral %></div>
+        <small class="text-muted">Total a receber</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center shadow-sm border-primary">
+      <div class="card-body">
+        <div class="fs-4 fw-bold text-primary">R$ <%= "%.2f" % @total_entregas %></div>
+        <small class="text-muted">Entregas</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center shadow-sm border-info">
+      <div class="card-body">
+        <div class="fs-4 fw-bold text-info">R$ <%= "%.2f" % @total_cartoes %></div>
+        <small class="text-muted">Cartões</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <div class="fs-4 fw-bold"><%= @total_km %> km</div>
+        <small class="text-muted">Total rodado</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Estatísticas -->
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-primary text-white">📦 Entregas</div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Coletadas</span><strong><%= @total_pecas_coletadas %></strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Entregues</span><strong class="text-success"><%= @total_pecas_entregues %></strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Pendentes</span><strong class="text-danger"><%= @total_pendentes %></strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div clas

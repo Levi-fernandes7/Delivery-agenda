@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>💳 Registro de Cartões</h2>
+  <%= link_to "➕ Novo Registro", new_registros_carto_path, class: "btn btn-primary" %>
+</div>
+
+<% if @registros.empty? %>
+  <div class="alert alert-info">Nenhum registro ainda. Clique em "Novo Registro" para começar!</div>
+<% else %>
+  <div class="row row-cols-1 row-cols-md-2 g-3">
+    <% @registros.each do |r| %>
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-success text-white">
+            <strong><%= r.data.strftime("%d/%m/%Y") %></strong>
+          </div>
+          <div class="card-body text-center">
+            <div class="fs-3 fw-bold text-success">R$ <%= "%.2f" % r.ganho_total %></div>
+            <small class="text-muted">Ganho do dia</small>
+            <hr>
+            <div class="fs-5">💳 <%= r.quantidade %> cartões entregues</div>
+          </div>
+          <div class="card-footer d-flex gap-2">
+            <%= link_to "✏️ Editar", edit_registros_carto_path(r), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to "🗑️ Excluir", registros_carto_path(r), method: :delete, data: { turbo_confirm: "Tem certeza?" }, class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

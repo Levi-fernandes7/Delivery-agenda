@@ -1,0 +1,44 @@
+<%= form_with model: registro, url: registro.new_record? ? registros_diarios_path : registros_diario_path(registro), local: true do |f| %>
+  <% if registro.errors.any? %>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        <% registro.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :data, "📅 Data", class: "form-label fw-bold" %>
+    <%= f.date_field :data, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :pecas_coletadas, "📦 Peças coletadas", class: "form-label fw-bold" %>
+    <%= f.number_field :pecas_coletadas, class: "form-control", min: 0, required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :pecas_entregues, "✅ Peças entregues", class: "form-label fw-bold" %>
+    <%= f.number_field :pecas_entregues, class: "form-control", min: 0, required: true %>
+  </div>
+
+  <hr>
+  <p class="text-muted fw-bold">🛵 Quilometragem</p>
+
+  <div class="mb-3">
+    <%= f.label :km_inicial, "Km inicial (antes de sair)", class: "form-label fw-bold" %>
+    <%= f.number_field :km_inicial, class: "form-control", min: 0, step: 0.1, required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :km_final, "Km final (ao chegar em casa)", class: "form-label fw-bold" %>
+    <%= f.number_field :km_final, class: "form-control", min: 0, step: 0.1, required: true %>
+  </div>
+
+  <div class="d-grid gap-2">
+    <%= f.submit "💾 Salvar", class: "btn btn-primary btn-lg" %>
+    <%= link_to "Cancelar", registros_diarios_path, class: "btn btn-outline-secondary btn-lg" %>
+  </div>
+<% end %>

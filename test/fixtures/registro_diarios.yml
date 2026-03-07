@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  data: 2026-03-03
+  km_inicial: 1.5
+  km_final: 1.5
+  pecas_coletadas: 1
+  pecas_entregues: 1
+
+two:
+  data: 2026-03-03
+  km_inicial: 1.5
+  km_final: 1.5
+  pecas_coletadas: 1
+  pecas_entregues: 1
